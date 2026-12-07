@@ -103,7 +103,7 @@ jobs:
     env:
       # PR code runs in this job: no HF token, cache overlays, no workspace bind mount
       # (scripts/ci/xeon/xeon_ci_start_container.sh).
-      XEON_CI_UNTRUSTED: ${{ github.event_name == 'pull_request_target' && '1' || '0' }}
+      XEON_CI_UNTRUSTED: '1'  # TEMP: test the PR path via workflow_dispatch
 
     strategy:
       fail-fast: true
